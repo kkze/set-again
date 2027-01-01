@@ -59,6 +59,10 @@ For your own installation, publish an accurate privacy notice with your own cont
 
 The server generates a ten-minute browser-bound state cookie after consent. The callback removes the query from the address bar and sends the code and state in a same-origin POST. The Worker exchanges the code, requests up to three pages of ten workouts and returns a reduced log with temporary identifiers. It never saves the tokens or fetches linked media. It rejects redirects and failed or inconsistent pages. The app uses no-store responses and serves its own scripts, styles and fonts. The log is cleared when the page is left or the user selects **Clear my log**. The Hevy grant can be revoked separately in **Apps and AI plugins**.
 
+### Deploy from the Cloudflare dashboard
+
+If you prefer the dashboard editor to Wrangler, run `npm run dashboard` and use `dist/dashboard.mjs` as the entire Worker module. It packages the same server with an in-memory copy of the public files. Rebuild it whenever those files change. Use a compatibility date of 2026-12-22 or later for [redirect handling](https://developers.cloudflare.com/workers/configuration/compatibility-flags/), or enable `fetch_redirect_error` explicitly. Before adding the three bindings above, enable custom logs only and disable invocation logging, tracing and preview URLs. Only the step and its outcome are emitted on the two fixed, query-free POST endpoints for incident investigation. Empty logs and successful imports share an outcome. See the [retention limit](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#limits). Never paste a secret into the editor.
+
 ## License
 
 Code and original illustration under [MIT](LICENSE). The bundled variable Space Grotesk Latin font comes from [Fontsource](https://www.npmjs.com/package/@fontsource-variable/space-grotesk/v/6.0.2) and is covered by the [SIL Open Font License](public/OFL.txt).

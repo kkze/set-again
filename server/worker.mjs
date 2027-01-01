@@ -176,6 +176,14 @@ export default {
     } catch (error) {
       response = fail(error instanceof HevyError ? error.message : 'upstream');
     }
+    // Only fixed, query-free routes can emit a security event. Never log request data or exceptions.
+    if (request.method === 'POST' && request.url === env.PUBLIC_ORIGIN + url.pathname &&
+        (url.pathname === '/api/connect' || url.pathname === '/api/import')) {
+      console.info({
+        event: url.pathname === '/api/connect' ? 'connect' : 'import',
+        outcome: response.status === STATUS.empty ? 200 : response.status,
+      });
+    }
     const headers = new Headers(response.headers);
     if (url.pathname === '/api/import' && request.method === 'POST' && request.headers.get('Origin') === url.origin) {
       headers.set('Set-Cookie', stateCookie(url, ''));

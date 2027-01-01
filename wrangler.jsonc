@@ -12,9 +12,9 @@
     "html_handling": "none"
   },
   "observability": {
-    "enabled": false,
+    "enabled": true,
     "redact_query_string": true,
-    "logs": { "enabled": false, "invocation_logs": false, "persist": false },
+    "logs": { "enabled": true, "invocation_logs": false, "persist": true },
     "traces": { "enabled": false, "persist": false }
   }
 }

@@ -63,6 +63,20 @@ async function runImport() {
   return response;
 }
 
+test('security events contain only fixed steps and outcomes, even on upstream failure', async t => {
+  const events = [];
+  t.mock.method(console, 'info', (...args) => events.push(args));
+  mockHevy(t, new Error('private response'), token, page(1, 0));
+  await runImport();
+  await runImport();
+  await post('/api/import?code=private', { state: 'private' });
+  await worker.fetch(new Request(origin + '/oauth/callback?code=private'), env);
+  assert.deepEqual(events, [
+    [{ event: 'connect', outcome: 200 }], [{ event: 'import', outcome: 502 }],
+    [{ event: 'connect', outcome: 200 }], [{ event: 'import', outcome: 200 }],
+  ]);
+});
+
 test('serves the demo, privacy page and callback without leaking OAuth query or browser headers', async t => {
   const calls = mockHevy(t);
   const preview = 'https://preview.example';
