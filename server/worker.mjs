@@ -27,13 +27,13 @@ function connect(url, env) {
   const auth = new URL('https://hevy.com/oauth/authorize');
   auth.search = new URLSearchParams({
     client_id: env.HEVY_CLIENT_ID, redirect_uri: url.origin + CALLBACK, state,
-  });
+  }).toString();
   return Response.json({ url: auth.href }, { headers: { 'Set-Cookie': stateCookie(url, state) } });
 }
 
 // Bound decoded input even when the sender omits Content-Length.
 async function readJson(message, remaining) {
-  const decoder = new TextDecoder('utf-8', { fatal: true });
+  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: false });
   let text = '';
   for await (const chunk of message.body) {
     remaining -= chunk.byteLength;
