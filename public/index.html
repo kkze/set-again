@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <title>Set Again · Compare reps at the same weights</title>
+  <meta name="description" content="Pick a lift and compare sets with the same logged weights. Inspect why other sessions were skipped. Explore a sample training log without an account.">
+  <script type="module" src="/main.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/mark.svg" width="39" height="39" alt="">Set Again</a>
+      <div class="actions">
+        <button id="help" class="quiet">How it works</button>
+        <button id="connect" class="primary dark" hidden>Connect Hevy <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button id="clear" class="primary dark" hidden>Clear my log</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>This comparison needs JavaScript. All examples use fictional workouts.</noscript>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <div id="loading" role="status">Preparing your comparison…</div>
+    <div id="workspace" hidden>
+      <div class="toolbar">
+        <div class="lift">
+          <div class="overline">
+            <span class="source" id="source">Sample log</span>
+            <span class="origin" id="sourceDetail">Fictional workouts</span>
+          </div>
+          <label class="lift-select">
+            <span id="liftName"></span>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+              <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <select id="exercise" aria-label="Exercise"></select>
+          </label>
+        </div>
+        <div class="controls">
+          <label class="date-field">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" fill="none" stroke-linecap="round">
+              <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>
+            </svg>
+            <select id="session" aria-label="Session to inspect"></select>
+          </label>
+          <div class="unit" role="group" aria-label="Display weight in">
+            <button id="kg" aria-pressed="true">kg</button>
+            <button id="lb" aria-pressed="false">lb</button>
+          </div>
+        </div>
+      </div>
+      <div class="panels">
+        <section class="comparison card" aria-label="Reps by set">
+          <div id="summary" class="summary" aria-live="polite" aria-atomic="true"></div>
+          <div id="views" class="views" role="group" aria-label="Chart view" hidden>
+            <button id="two" aria-pressed="true">Two sessions</button>
+            <button id="all" aria-pressed="false">All matches</button>
+          </div>
+          <div id="chart"></div>
+          <div id="insight" class="insight"></div>
+        </section>
+        <section class="history card" aria-labelledby="historyTitle">
+          <div class="past-heading"><h2 id="historyTitle">Earlier sessions</h2><span id="priorCount"></span></div>
+          <p id="historyNote"></p>
+          <div class="history-list" id="historyList"></div>
+          <button id="more" class="quiet" aria-controls="historyList" hidden>Show more sessions</button>
+        </section>
+      </div>
+      <div class="explain">
+        <span class="sigil" aria-hidden="true">=</span>
+        <div>
+          <h2>What counts as a match?</h2>
+          <p id="rule">Same exercise, same number of normal sets and the same logged weight in the same order. Warm-ups don’t count.</p>
+        </div>
+        <button class="quiet" id="details">All rules <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap foot">
+    <span>An independent tool for Hevy · No tracking scripts</span>
+    <nav aria-label="More information">
+      <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a>
+      <a href="https://github.com/kkze/set-again" target="_blank" rel="noopener noreferrer">Source ↗</a>
+    </nav>
+  </footer>
+  <dialog id="about" aria-labelledby="howTitle">
+    <form method="dialog" class="dialog-head"><h2 id="howTitle">Reading the log</h2><button aria-label="Close" autofocus>×</button></form>
+    <p>Choose an exercise and a session. Set Again looks backward for the nearest earlier match. Pick another matching date to compare a different pair.</p>
+    <p>With three or more matching sessions, choose <strong>All matches</strong> for a grid of reps by set. Read left to right from oldest to newest. Each column is one workout, regardless of how many days passed. Pick a date in the grid to compare it with the selected session.</p>
+    <h3>How a pair qualifies</h3>
+    <ul>
+      <li>Exercise identifiers must match. Two exercises with the same name can be different movements.</li>
+      <li>Warm-up sets are ignored. Both logs must have the same ordered list of positive recorded weights in normal sets, with whole rep counts.</li>
+      <li>Supersets, drop or failure sets, duplicate exercise blocks, ambiguous set order and timed or distance sets are excluded. You can inspect the reasons next to each date.</li>
+      <li>Dates are shown in UTC. Matching uses the exact weights in kilograms. Switching to pounds changes the display only.</li>
+    </ul>
+    <p>Set Again starts with the most recent comparison it can find. You can also inspect a date without a match.</p>
+    <p class="small">The numbers describe recorded sets. Rest, technique, body weight and machine settings may differ. An equal entry on an assisted exercise can mean equal assistance.</p>
+  </dialog>
+  <dialog id="consent" aria-labelledby="connectTitle">
+    <form method="dialog" class="dialog-head"><h2 id="connectTitle">Use your Hevy log</h2><button aria-label="Cancel connection" autofocus>×</button></form>
+    <p>Set Again reads up to 30 recent workouts once to compare repetitions across matching sets. It can’t edit your workouts.</p>
+    <p>Hevy’s <strong>read-workout</strong> permission includes exercise history. Hevy also returns basic account details. This tool ignores those details, photos, notes and other fields it doesn’t need.</p>
+    <p>The server on Cloudflare Workers filters the response for this browser. It keeps no workout database or saved tokens. Clear the log or close this page to remove the displayed data. Revoke access in Hevy under <strong>Apps and AI plugins</strong>.</p>
+    <a href="/privacy.html" target="_blank" rel="noopener noreferrer">How data is handled ↗</a>
+    <form id="consentForm" action="/api/connect" method="post">
+      <label class="ack"><input type="checkbox" required id="agree"> <span>I’m at least 16 and consent to this one-time processing of my workout data, including any health information it reveals, for this comparison.</span></label>
+      <button type="submit" class="primary">Continue to Hevy <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </form>
+  </dialog>
+</body>
+</html>

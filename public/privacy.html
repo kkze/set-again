@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <title>Privacy · Set Again</title>
+  <meta name="description" content="How Set Again compares workouts, how long data is used and how to revoke access.">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/mark.svg" width="39" height="39" alt="">Set Again</a>
+      <a class="quiet" href="/">Back to the log</a>
+    </div>
+  </header>
+  <main class="legal">
+    <h1>Privacy</h1>
+    <p class="small-label">Effective January 1, 2027</p>
+    <p>Set Again is an independent tool operated by <a href="https://github.com/kkze">kkze</a> (Hevy username kkze_dev). I built it to compare your logged repetitions when the sets and weights match. Hevy operates its own service. The sample log is entirely fictional and works without an account.</p>
+
+    <h2>Connecting is optional</h2>
+    <p>Connecting is for eligible Hevy users aged 16 or older. I rely on your explicit consent to process your workouts for this one comparison, including any health information the records may reveal. You can decline and keep exploring the sample.</p>
+    <p>When you choose to connect, you first confirm your consent here. Hevy then asks you to authorize its <strong>read-workout</strong> permission. This includes exercise history. Set Again only requests recent workouts, up to three pages of ten. It cannot edit your log, read routines or request your body measurements. Sign in directly with Hevy. Set Again never asks for your password.</p>
+
+    <h2>What reaches the chart</h2>
+    <p>The server exchanges the authorization code with Hevy and filters the response in memory. It uses IDs to group exercises and remove duplicate workouts, then replaces them with temporary labels. Your browser receives those labels, workout times, exercise names, superset status, set types and order, weights, reps, and time or distance fields used to exclude incompatible sets.</p>
+    <p>Hevy may also return account details such as your username and profile image URL, workout notes and media references. The server discards these fields. The app does not request the images, show your results to other people, sell data, serve ads, combine different users’ logs or use Hevy data for model training.</p>
+
+    <h2>Hosting and retention</h2>
+    <p>The connected app runs on Cloudflare Workers. Cloudflare processes requests, including network information such as your IP address, to deliver and protect the service. Processing can take place outside your country. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>, its <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing terms</a> and <a href="https://www.hevyapp.com/privacy-policy/">Hevy’s privacy policy</a>.</p>
+    <p>The separate <a href="https://kkze.github.io/set-again/">sample on GitHub Pages</a> cannot connect to Hevy. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> handles ordinary requests to deliver that file. You can download the HTML and open it offline.</p>
+    <p>Set Again uses a single first-party security cookie to match the sign-in response to your browser. It contains a random value, expires after ten minutes and is cleared when the site handles the sign-in. This is necessary to provide a secure connection. There are no analytics or ad trackers.</p>
+    <p>The app has no database, background sync or application logs of your workouts. Tokens are used during the import request only. The server sends no-store responses. The filtered log stays in this page’s memory for your comparison. The app does not write it to browser storage.</p>
+
+    <h2>Clear, withdraw or get help</h2>
+    <p>Choose <strong>Clear my log</strong>, reload or close this page to remove the displayed log and stop using it here. To withdraw the grant for future access, open your Hevy profile settings, choose <strong>Apps and AI plugins</strong> and disconnect Set Again. Clearing this page leaves the source workouts in Hevy unchanged. You can correct or delete those records in Hevy.</p>
+    <p>For privacy questions or to exercise rights such as access, correction, erasure, restriction or objection, you can <a href="https://github.com/kkze/set-again/issues/new">request a private follow-up from the developer</a>. GitHub issues are public. Please write only “Private contact requested” and share no personal information, log entries, codes or tokens. You can also contact your local data protection authority.</p>
+    <nav><a href="/">Return to Set Again</a></nav>
+  </main>
+</body>
+</html>

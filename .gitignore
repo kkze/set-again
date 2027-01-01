@@ -1,0 +1,12 @@
+.env*
+.dev.vars*
+node_modules/
+.wrangler/
+dist/
+.DS_Store
+*.log
+*.pem
+*.key
+*.har
+private/
+workouts*.json
